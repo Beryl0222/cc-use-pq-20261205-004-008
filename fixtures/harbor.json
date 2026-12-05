@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "archive": "harbor-voices",
+  "minimumWitnesses": 2,
+  "entities": [
+    {
+      "id": "works",
+      "label": "澄湾机修厂",
+      "kind": "organization",
+      "aliases": [
+        "机修厂",
+        "ＣＷ"
+      ]
+    },
+    {
+      "id": "school",
+      "label": "望桥工读学校",
+      "kind": "organization",
+      "aliases": [
+        "工读学校",
+        "望桥"
+      ]
+    },
+    {
+      "id": "park",
+      "label": "望桥货运场",
+      "kind": "site",
+      "aliases": [
+        "望桥"
+      ]
+    }
+  ],
+  "interviews": [
+    {
+      "id": "w-a",
+      "contributor": "worker-a",
+      "recordGroup": "tape-a",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "ask",
+          "role": "interviewer",
+          "text": "澄湾机修厂1990年投产吗？"
+        },
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "🧰 澄湾机修厂１９８２年投产。机修厂1988年搬迁。望桥工读学校2001年停办。"
+        }
+      ]
+    },
+    {
+      "id": "a-copy",
+      "contributor": "worker-a",
+      "recordGroup": "copy-a",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "机修厂一九八二年正式投产。"
+        }
+      ]
+    },
+    {
+      "id": "w-b",
+      "contributor": "worker-b",
+      "recordGroup": "tape-b",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "机修厂约1982年开办。机修厂1988年并未搬迁。听说望桥工读学校2001年停办。"
+        }
+      ]
+    },
+    {
+      "id": "w-c",
+      "contributor": "worker-c",
+      "recordGroup": "tape-c",
+      "capturedYear": 2025,
+      "access": "public",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "望桥1995年启用。工读学校2001年停办。机修厂我记不清是哪年改名。"
+        }
+      ]
+    },
+    {
+      "id": "w-d",
+      "contributor": "worker-d",
+      "recordGroup": "tape-d",
+      "capturedYear": 2025,
+      "access": "internal",
+      "turns": [
+        {
+          "id": "t1",
+          "role": "witness",
+          "text": "澄湾机修厂1988年搬迁，地点是内部附录里的北库。望桥货运场1995年启用。"
+        }
+      ]
+    }
+  ]
+}
