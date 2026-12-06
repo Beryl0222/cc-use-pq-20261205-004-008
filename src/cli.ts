@@ -1,7 +1,7 @@
 import { InputError } from './corpus/validate.js';
 import { readCorpus } from './corpus/corpus.js';
 import { revise } from './corpus/revision.js';
-import { sha } from './corpus/validate.js';
+import { sha,id } from './corpus/validate.js';
 import { dossier } from './chronicle/dossier.js';
 import { provenance } from './chronicle/provenance.js';
 import { preview } from './desk/preview.js';
@@ -15,6 +15,7 @@ import { buildEdition,readRequest } from './desk/edition.js';
 import { worklist } from './desk/worklist.js';
 import { compareCorpora } from './desk/compare.js';
 import { Journal,readChange } from './desk/journal.js';
+import { BranchWorkspace,readCorrectionRequest } from './desk/branch.js';
 import { issue,verify } from './export/edition-pack.js';
 import { load } from './export/io.js';
 
@@ -35,6 +36,13 @@ const help=[
   '  node dist/cli.js compare BEFORE.json AFTER.json JOURNAL',
   '  node dist/cli.js issue CORPUS.json JOURNAL EDITION.json OUTPUT',
   '  node dist/cli.js verify OUTPUT [SHA256]',
+  '  node dist/cli.js workspace-init WORKSPACE CORPUS.json',
+  '  node dist/cli.js branch-open WORKSPACE BRANCH [FROM]',
+  '  node dist/cli.js branch-correct WORKSPACE BRANCH REQUEST.json',
+  '  node dist/cli.js branch-decision WORKSPACE BRANCH REQUEST.json',
+  '  node dist/cli.js branch-merge WORKSPACE TARGET SOURCE REQUEST',
+  '  node dist/cli.js branch-status WORKSPACE',
+  '  node dist/cli.js branch-explain WORKSPACE BRANCH QUERY.json',
 ].join('\n');
 
 function run(args: string[]): unknown {
@@ -42,10 +50,35 @@ function run(args: string[]): unknown {
   if (command==='verify' && (args.length===2 || args.length===3)) {
     return verify(first!,second);
   }
-  const sizes={analyze:2,coverage:2,dossier:3,provenance:3,preview:4,concordance:3,fingerprint:2,revise:3,search:3,worklist:4,decision:4,status:3,compare:4,issue:5};
+  const sizes={analyze:2,coverage:2,dossier:3,provenance:3,preview:4,concordance:3,fingerprint:2,revise:3,search:3,worklist:4,decision:4,status:3,compare:4,issue:5,
+    'workspace-init':3,'branch-open':null,'branch-correct':4,'branch-decision':4,'branch-merge':5,'branch-status':2,'branch-explain':4} as const;
   const op=command as keyof typeof sizes;
-  if (!Object.hasOwn(sizes,op) || args.length!==sizes[op]) {
+  if (!Object.hasOwn(sizes,op) || (sizes[op]!==null && args.length!==sizes[op])
+      || (op==='branch-open' && (args.length<3 || args.length>4))) {
     throw new InputError('usage',help);
+  }
+  if (op==='workspace-init') {
+    return BranchWorkspace.initialize(first!,readCorpus(load(second!)));
+  }
+  if (op==='branch-status') {
+    return new BranchWorkspace(first!).status();
+  }
+  if (op==='branch-open') {
+    return new BranchWorkspace(first!).open(second!,args[3]);
+  }
+  if (op==='branch-correct') {
+    return new BranchWorkspace(first!).correct(second!,readCorrectionRequest(load(third!)));
+  }
+  if (op==='branch-decision') {
+    const workspace=new BranchWorkspace(first!);
+    const journal=workspace.journal(second!);
+    return journal.commit(readChange(load(third!)));
+  }
+  if (op==='branch-merge') {
+    return new BranchWorkspace(first!).merge(second!,third!,id(fourth!,'请求编号'));
+  }
+  if (op==='branch-explain') {
+    return new BranchWorkspace(first!).explain(second!,load(third!));
   }
   const corpus=readCorpus(load(first!));
   switch (op) {
